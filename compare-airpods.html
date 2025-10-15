@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirPods | Apple</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === Общие настройки === */
+    body.compare-page {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      color: #1d1d1f;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    /* === Верхняя навигация === */
+    .top-nav {
+      background-color: #8a8a8a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .top-nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: 30px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: #1d1d1f;
+      font-weight: 500;
+      padding: 15px 0;
+      display: inline-block;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-bottom 0.2s;
+    }
+
+    .top-nav a:hover {
+      color: #0071e3;
+    }
+
+    .top-nav a.active {
+      color: #0071e3;
+      border-bottom-color: #0071e3;
+    }
+
+    /* === Заголовки === */
+    section#airpods {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    section#airpods h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    section#airpods .subtitle {
+      font-size: 1.2rem;
+      color: #2f2f2f;
+      margin-bottom: 40px;
+    }
+
+    /* === Карточки устройств === */
+    .compare-section {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .device-card {
+      background-color: #fff;
+      border-radius: 25px;
+      padding: 25px;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .device-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    /* === Картинки AirPods: одинаковые размеры === */
+    #pro3Image,
+    #pro2Image,
+    #air4Image {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 15px;
+      border-radius: 20px;
+    }
+
+    .device-card h2 {
+      font-size: 1.3rem;
+      margin: 10px 0 5px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* === Цветные кружки === */
+    .colors {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .color-dot {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+    }
+
+    .color-dot:hover {
+      transform: scale(1.15);
+    }
+
+    .color-dot.active {
+      border: 2px solid #0071e3;
+      box-shadow: 0 0 10px rgba(0,113,227,0.6);
+    }
+
+    .color-name {
+      font-size: 1rem;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    /* === Таблица сравнения === */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      background-color: #fff;
+      margin-bottom: 60px;
+    }
+
+    .compare-table th {
+      background-color: #f5f5f7;
+      font-weight: 600;
+      padding: 16px;
+      font-size: 1.05rem;
+    }
+
+    .compare-table td {
+      padding: 14px;
+      border-top: 1px solid #e5e5e5;
+      font-size: 0.95rem;
+    }
+
+    .compare-table tr:nth-child(even) td {
+      background-color: #fafafa;
+    }
+
+    .compare-table td:first-child {
+      font-weight: 500;
+      text-align: left;
+      background-color: #f9f9f9;
+    }
+
+    /* === Футер === */
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #d2d2d7;
+      background: #fff;
+      font-size: 0.9rem;
+      color: #6e6e73;
+    }
+
+  </style>
+</head>
+<body class="compare-page">
+
+<nav class="top-nav">
+  <ul>
+    <li><a href="index.html">iPhone</a></li>
+    <li><a href="mac.html">Mac</a></li>
+    <li><a href="airpods.html" class="active">AirPods</a></li>
+    <li><a href="watch.html">Watch</a></li>
+    <li><a href="jobs.html">Стив Джобс</a></li>
+    <li><a href="cook.html">Тим Кук</a></li>
+  </ul>
+</nav>
+
+<section id="airpods">
+  <h1>AirPods</h1>
+  <p class="subtitle">Выберите идеальные AirPods для себя.</p>
+
+  <div class="compare-section">
+    <!-- AirPods Pro 3 -->
+    <div class="device-card">
+      <img id="pro3Image" src="airpodspro3new.jpg" alt="AirPods Pro 3" class="device-img">
+      <h2>AirPods Pro 3</h2>
+      <p class="price">от 249 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#ffffff;" onclick="changeColor('pro3','white',this)"></div>
+      </div>
+      <p id="pro3ColorName" class="color-name">Белый</p>
+    </div>
+
+    <!-- AirPods Pro 2 -->
+    <div class="device-card">
+      <img id="pro2Image" src="airpodspro2new.jpeg" alt="AirPods Pro 2" class="device-img">
+      <h2>AirPods Pro 2</h2>
+      <p class="price">от 199 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#ffffff;" onclick="changeColor('pro2','white',this)"></div>
+      </div>
+      <p id="pro2ColorName" class="color-name">Белый</p>
+    </div>
+
+    <!-- AirPods 4 -->
+    <div class="device-card">
+      <img id="air4Image" src="airpods4new.jpg" alt="AirPods 4" class="device-img">
+      <h2>AirPods 4</h2>
+      <p class="price">от 180 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#ffffff;" onclick="changeColor('air4','white',this)"></div>
+      </div>
+      <p id="air4ColorName" class="color-name">Белый</p>
+  </div> 
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Характеристика</th>
+        <th>AirPods Pro 3</th>
+        <th>AirPods Pro 2</th>
+        <th>AirPods 4</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Чип</td>
+        <td>H2</td>
+        <td>H2</td>
+        <td>H2</td>
+      </tr>
+      <tr>
+        <td>Активное шумоподавление</td>
+        <td>До 4× эффективнее, чем у AirPods Pro 1</td>
+        <td>До 2× эффективнее, чем у AirPods Pro 1</td>
+        <td>Есть</td>
+      </tr>
+      <tr>
+        <td>Адаптивное аудио</td>
+        <td>Да</td>
+        <td>Да</td>
+        <td>Да</td>
+      </tr>
+      <tr>
+        <td>Сенсорное управление</td>
+        <td>Сенсорный контроль</td>
+        <td>Сенсорный контроль и физическая кнопка</td>
+        <td>Сенсорный контроль</td>
+      </tr>
+      <tr>
+        <td>Время прослушивания (1 заряд)</td>
+        <td>8 ч</td>
+        <td>6 ч</td>
+        <td>5 ч</td>
+      </tr>
+      <tr>
+        <td>Время с кейсом</td>
+        <td>24 ч</td>
+        <td>30 ч</td>
+        <td>30 ч</td>
+      </tr>
+      <tr>
+        <td>Степень защиты</td>
+        <td>IP57</td>
+        <td>IP54</td>
+        <td>IP54</td>
+      </tr>
+      <tr>
+        <td>Live Translation</td>
+        <td>Да</td>
+        <td>Да</td>
+        <td>Да</td>
+      </tr>
+      <tr>
+        <td>Пространственное аудио</td>
+        <td>Да</td>
+        <td>Да</td>
+        <td>Да</td>
+      </tr>
+      <tr>
+        <td>Размеры наушников</td>
+        <td>30.9 × 19.2 × 27.0 мм</td>
+        <td>30.9 × 21.8 × 24.0 мм</td>
+        <td>30.2 × 18.3 × 18.1 мм</td>
+      </tr>
+      <tr>
+        <td>Вес наушника</td>
+        <td>5.55 г</td>
+        <td>5.3 г</td>
+        <td>4.3 г</td>
+      </tr>
+      <tr>
+        <td>Bluetooth</td>
+        <td>5.3</td>
+        <td>5.3</td>
+        <td>5.3</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  © 2025 Apple Inc. Все права защищены.
+</footer>
+
+<script>
+  const airpodColors = {
+    white: { name: "Белый" },
+    black: { name: "Черный" }
+  };
+
+  function changeColor(model, color, el){
+    const imgId = model + "Image";
+    const nameId = model + "ColorName";
+
+    // Подставляем изображение одинакового размера
+    const baseSrc = model === 'pro3' ? 'airpodspro3' : model === 'pro2' ? 'airpodspro2' : 'airpods4';
+    document.getElementById(imgId).src = baseSrc + (color === 'white' ? 'new.jpg' : 'black.jpg');
+    document.getElementById(nameId).textContent = airpodColors[color].name;
+
+    const dots = el.parentElement.querySelectorAll('.color-dot');
+    dots.forEach(dot => dot.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

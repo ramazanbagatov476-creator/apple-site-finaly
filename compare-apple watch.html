@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сравнение Apple Watch | Apple</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    color: #1d1d1f;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  .top-nav {
+    background-color: #8a8a8a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .top-nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+  }
+
+  .top-nav a {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-weight: 500;
+    padding: 15px 0;
+    display: inline-block;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-bottom 0.2s;
+  }
+
+  .top-nav a:hover {
+    color: #0071e3;
+  }
+
+  .top-nav a.active {
+    color: #0071e3;
+    border-bottom-color: #0071e3;
+  }
+
+  section#watch-compare {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  section#watch-compare h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  section#watch-compare .subtitle {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 40px;
+  }
+
+  .compare-section {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .device-card {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 25px; /* чуть больше padding */
+    width: 300px;  /* увеличили ширину карточки */
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .device-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  }
+
+  .device-img {
+    width: 160px;  /* увеличили подложку */
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 20px;
+  }
+
+  .device-card h2 {
+    font-size: 1.3rem;
+    margin: 10px 0 5px;
+    color: #1d1d1f;
+  }
+
+  .price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #1d1d1f;
+  }
+
+  .colors {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .color-dot {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+  }
+
+  .color-dot:hover {
+    transform: scale(1.15);
+  }
+
+  .color-dot.active {
+    border: 2px solid #0071e3;
+    box-shadow: 0 0 10px rgba(0,113,227,0.6);
+  }
+
+  .color-name {
+    font-size: 1rem;
+    color: #1d1d1f;
+    margin-top: 5px;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    background-color: #fff;
+    margin-bottom: 60px;
+  }
+
+  .compare-table th, .compare-table td {
+    padding: 16px;
+    text-align: center;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .compare-table th:first-child, .compare-table td:first-child {
+    text-align: left;
+    font-weight: 500;
+    background-color: #f9f9f9;
+  }
+
+  .compare-table tr:nth-child(even) td {
+    background-color: #fafafa;
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 0.9rem;
+    color: #848484;
+    background: transparent;
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <ul>
+    <li><a href="index.html">iPhone</a></li>
+    <li><a href="mac.html">Mac</a></li>
+    <li><a href="airpods.html">AirPods</a></li>
+    <!-- теперь ссылка ведет на обычную страницу Watch -->
+    <li><a href="watch.html" class="active">Watch</a></li>
+    <li><a href="jobs.html">Стив Джобс</a></li>
+    <li><a href="cook.html">Тим Кук</a></li>
+  </ul>
+</nav>
+
+<section id="watch-compare">
+  <h1>Сравнение Apple Watch</h1>
+  <p class="subtitle">Выберите идеальные Apple Watch для себя.</p>
+
+  <div class="compare-section">
+    <!-- Watch SE -->
+    <div class="device-card">
+      <a href="compare-watch.html"><img id="seImage" src="applewatchse-ченые.jpg" class="device-img" alt="Apple Watch SE"></a>
+      <h2>Apple Watch SE</h2>
+      <p class="price">от 249 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#01163c;" onclick="changeWatchColor('se','midnight',this)"></div>
+        <div class="color-dot" style="background:#d9d9d9;" onclick="changeWatchColor('se','silver',this)"></div>
+      </div>
+      <p id="seColorName" class="color-name">Полуночный Черный</p>
+    </div>
+
+    <!-- Watch Series 11 -->
+    <div class="device-card">
+      <a href="compare-watch.html"><img id="seriesImage" src="applewatch11-розовые.jpg" class="device-img" alt="Apple Watch Series 11"></a>
+      <h2>Apple Watch Series 11</h2>
+      <p class="price">от 399 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#fcd7d0;" onclick="changeWatchColor('series','rose',this)"></div>
+        <div class="color-dot" style="background:#000000;" onclick="changeWatchColor('series','black',this)"></div>
+        <div class="color-dot" style="background:#3a3a3a;" onclick="changeWatchColor('series','gray',this)"></div>
+        <div class="color-dot" style="background:#d9d9d9;" onclick="changeWatchColor('series','silver',this)"></div>
+      </div>
+      <p id="seriesColorName" class="color-name">Розовое Золото</p>
+    </div>
+
+    <!-- Watch Ultra -->
+    <div class="device-card">
+      <a href="compare-watch.html"><img id="ultraImage" src="applewatchiltra-синие.png" class="device-img" alt="Apple Watch Ultra"></a>
+      <h2>Apple Watch Ultra</h2>
+      <p class="price">от 799 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#add8e6;" onclick="changeWatchColor('ultra','lightblue',this)"></div>
+        <div class="color-dot" style="background:#7a3216;" onclick="changeWatchColor('ultra','terracotta',this)"></div>
+        <div class="color-dot" style="background:#000000;" onclick="changeWatchColor('ultra','black',this)"></div>
+      </div>
+      <p id="ultraColorName" class="color-name">Светло-Синий</p>
+    </div>
+  </div>
+
+  <!-- Таблица сравнения -->
+  <table class="compare-table">
+    <tr>
+      <th>Характеристика</th>
+      <th>Apple Watch SE 3</th>
+      <th>Series 11</th>
+      <th>Ultra 3 </th>
+    </tr>
+    <tr>
+      <td>Дисплей</td>
+      <td>Retina, 1.78"</td>
+      <td>Always-On Retina, 1.9"</td>
+      <td>Always-On Retina, 2.0"</td>
+    </tr>
+    <tr>
+      <td>Процессор</td>
+      <td>Apple S10</td>
+      <td>Apple S10</td>
+      <td>Apple S10 </td>
+    </tr>
+    <tr>
+      <td>Датчики</td>
+      <td>пульс / сон </td>
+      <td>пульс / сон / экг / кислород в крови</td>
+      <td>пульс / сон / экг / кислород в крови</td>
+    </tr>
+    <tr>
+      <td>Память</td>
+      <td>32GB</td>
+      <td>64GB</td>
+      <td>128GB</td>
+    </tr>
+    <tr>
+      <td>Батарея</td>
+      <td>18 ч</td>
+      <td>24 ч</td>
+      <td>42 ч</td>
+    </tr>
+    <tr>
+      <td>Водонепроницаемость</td>
+      <td>50 м</td>
+      <td>50 м</td>
+      <td>100 м</td>
+    </tr>
+  </table>
+</section>
+
+<footer>
+  © 2025 Apple Inc. Все права защищены.
+</footer>
+
+<script>
+const watchImages = {
+  se: { midnight: "applewatchse-ченые.jpg", silver: "applewatchse-серебристые.jpg" },
+  series: { rose: "11-applewatch11-розовые.jpg", black: "applewatch11-черные.jpg", gray: "applewatch11-серые.jpg", silver: "applewatch11-серебристые.jpg" },
+  ultra: { lightblue: "applewatchiltra-синие.png", terracotta: "applewatchultra-коричневые.png", black: "applewatchiltra-черные.png" }
+};
+
+const watchNames = {
+  se: { midnight: "Полуночный Черный", silver: "Серебристый" },
+  series: { rose: "Розовое Золото", black: "Черный", gray: "Серый", silver: "Серебристый" },
+  ultra: { lightblue: "Светло-Синий", terracotta: "Терракота", black: "Черный" }
+};
+
+function changeWatchColor(model, color, el) {
+  const img = document.getElementById(model + "Image");
+  const name = document.getElementById(model + "ColorName");
+
+  img.src = watchImages[model][color];
+  name.textContent = watchNames[model][color];
+
+  const dots = el.parentElement.querySelectorAll('.color-dot');
+  dots.forEach(dot => dot.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirPods | Apple</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Только для AirPods: одинаковые размеры подложки */
+#pro3Image,
+#pro2Image,
+#airpods4Image {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+  border-radius: 20px;
+}
+</style>
+</head>
+<body class="compare-page">
+
+<!-- Верхняя навигация -->
+<nav class="top-nav">
+  <ul>
+    <li><a href="index.html">iPhone</a></li>
+    <li><a href="mac.html">Mac</a></li>
+    <li><a href="airpods.html" class="active">AirPods</a></li>
+    <li><a href="watch.html">Watch</a></li>
+    <li><a href="jobs.html">Стив Джобс</a></li>
+    <li><a href="cook.html">Тим Кук</a></li>
+  </ul>
+</nav>
+
+<h1>AirPods</h1>
+<p class="subtitle">Высокое качество звука и комфорт</p>
+
+<div class="compare-section">
+  <!-- AirPods Pro 3 -->
+  <div class="device-card" id="pro3Card">
+    <a href="compare-airpods.html">
+      <img src="airpodspro3new.jpg" alt="AirPods Pro 3" class="device-img" id="pro3Image">
+    </a>
+    <h2>AirPods Pro 3</h2>
+    <p class="price">от 249 $</p>
+    <div class="colors">
+      <div class="color-dot active" style="background:#d9d9d9;" onclick="changeColor('pro3','white',this)"></div>
+    </div>
+    <p id="pro3ColorName" class="color-name">Белый</p>
+  </div>
+
+  <!-- AirPods Pro 2 -->
+  <div class="device-card" id="pro2Card">
+    <a href="compare-airpods.html">
+      <img src="airpodspro2new.jpeg" alt="AirPods Pro 2" class="device-img" id="pro2Image">
+    </a>
+    <h2>AirPods Pro 2</h2>
+    <p class="price">от 199 $</p>
+    <div class="colors">
+      <div class="color-dot active" style="background:#d9d9d9;" onclick="changeColor('pro2','white',this)"></div>
+    </div>
+    <p id="pro2ColorName" class="color-name">Белый</p>
+  </div>
+
+  <!-- AirPods 4 -->
+  <div class="device-card" id="airpods4Card">
+    <a href="compare-airpods.html">
+      <img src="airpods4new.jpg" alt="AirPods 4" class="device-img" id="airpods4Image">
+    </a>
+    <h2>AirPods 4</h2>
+    <p class="price">от 179 $</p>
+    <div class="colors">
+      <div class="color-dot active" style="background:#d9d9d9;" onclick="changeColor('airpods4','white',this)"></div>
+    </div>
+    <p id="airpods4ColorName" class="color-name">Белый</p>
+  </div>
+</div>
+
+<footer>
+  © 2025 Apple Inc. Все права защищены.
+</footer>
+
+<script>
+const colors = {
+  white: { name: "Белый" }
+};
+
+function changeColor(model, color, el){
+  const img = document.getElementById(model + "Image");
+  const name = document.getElementById(model + "ColorName");
+
+  img.src = img.src; // так как у AirPods только один цвет
+  name.textContent = colors[color].name;
+
+  const dots = el.parentElement.querySelectorAll('.color-dot');
+  dots.forEach(dot => dot.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>

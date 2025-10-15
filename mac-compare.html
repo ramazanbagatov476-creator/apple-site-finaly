@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacBook | Apple</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body.compare-page {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  color: #1d1d1f;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.top-nav {
+  background-color: #8a8a8a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.top-nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.top-nav a {
+  text-decoration: none;
+  color: #1d1d1f;
+  font-weight: 500;
+  padding: 15px 0;
+  display: inline-block;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-bottom 0.2s;
+}
+
+.top-nav a:hover {
+  color: #0071e3;
+}
+
+.top-nav a.active {
+  color: #0071e3;
+  border-bottom-color: #0071e3;
+}
+
+section#mac {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+section#mac h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+section#mac .subtitle {
+  font-size: 1.2rem;
+  color: #2f2f2f;
+  margin-bottom: 40px;
+}
+
+.compare-section {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.device-card {
+  background-color: #fff;
+  border-radius: 25px;
+  padding: 25px;
+  width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.device-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.device-img {
+  width: 160px;
+  margin-bottom: 15px;
+  border-radius: 20px;
+}
+
+.device-card h2 {
+  font-size: 1.3rem;
+  margin: 10px 0 5px;
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.colors {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.color-dot {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+}
+
+.color-dot:hover {
+  transform: scale(1.15);
+}
+
+.color-dot.active {
+  border: 2px solid #0071e3;
+  box-shadow: 0 0 10px rgba(0,113,227,0.6);
+}
+
+.color-name {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 5px;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  background-color: #fff;
+  margin-bottom: 60px;
+}
+
+.compare-table th {
+  background-color: #f5f5f7;
+  font-weight: 600;
+  padding: 16px;
+  font-size: 1.05rem;
+}
+
+.compare-table td {
+  padding: 14px;
+  border-top: 1px solid #e5e5e5;
+  font-size: 0.95rem;
+}
+
+.compare-table tr:nth-child(even) td {
+  background-color: #fafafa;
+}
+
+.compare-table td:first-child {
+  font-weight: 500;
+  text-align: left;
+  background-color: #f9f9f9;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #d2d2d7;
+  background: #fff;
+  font-size: 0.9rem;
+  color: #6e6e73;
+}
+</style>
+</head>
+<body class="compare-page">
+
+<nav class="top-nav">
+  <ul>
+    <li><a href="index.html">iPhone</a></li>
+    <li><a href="mac.html" class="active">Mac</a></li>
+    <li><a href="airpods.html">AirPods</a></li>
+    <li><a href="watch.html">Apple Watch</a></li>
+    <li><a href="jobs.html">Стив Джобс</a></li>
+    <li><a href="cook.html">Тим Кук</a></li>
+  </ul>
+</nav>
+
+<section id="mac">
+  <h1>Сравнение MacBook</h1>
+  <p class="subtitle">Выберите идеальный MacBook для себя</p>
+
+  <div class="compare-section">
+    <!-- MacBook Air -->
+    <div class="device-card">
+      <img id="macAirImage" src="macbookair-silver.jpg" alt="MacBook Air" class="device-img">
+      <h2>MacBook Air</h2>
+      <p class="price">от 999 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeMacColor('macAir','silver',this)"></div>
+        <div class="color-dot" style="background:#51aecd;" onclick="changeMacColor('macAir','blue',this)"></div>
+        <div class="color-dot" style="background:#e4a505;" onclick="changeMacColor('macAir','gold',this)"></div>
+        <div class="color-dot" style="background:#01163c;" onclick="changeMacColor('macAir','blueDark',this)"></div>
+      </div>
+      <p id="macAirColorName" class="color-name">Серебристый</p>
+    </div>
+
+    <!-- MacBook Pro 14 -->
+    <div class="device-card">
+      <img id="mac14Image" src="macbookpro14-silver.jpg" alt="MacBook Pro 14" class="device-img">
+      <h2>MacBook Pro 14</h2>
+      <p class="price">от 1999 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeMacColor('mac14','silver',this)"></div>
+        <div class="color-dot" style="background:#000000;" onclick="changeMacColor('mac14','black',this)"></div>
+      </div>
+      <p id="mac14ColorName" class="color-name">Серебристый</p>
+    </div>
+
+    <!-- MacBook Pro 16 -->
+    <div class="device-card">
+      <img id="mac16Image" src="macbookpro16-silver.jpg" alt="MacBook Pro 16" class="device-img">
+      <h2>MacBook Pro 16</h2>
+      <p class="price">от 2499 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeMacColor('mac16','silver',this)"></div>
+        <div class="color-dot" style="background:#000000;" onclick="changeMacColor('mac16','black',this)"></div>
+      </div>
+      <p id="mac16ColorName" class="color-name">Серебристый</p>
+    </div>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Характеристика</th>
+        <th>MacBook Air</th>
+        <th>MacBook Pro 14</th>
+        <th>MacBook Pro 16</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Процессор</td>
+        <td>M4</td>
+        <td>M4 Pro</td>
+        <td>M4 Max</td>
+      </tr>
+      <tr>
+        <td>Графика</td>
+        <td>GPU 8-ядер</td>
+        <td>GPU 14-ядер</td>
+        <td>GPU 38-ядер</td>
+      </tr>
+      <tr>
+        <td>Экран</td>
+        <td>13.6" Retina</td>
+        <td>14.2" Liquid Retina XDR</td>
+        <td>16.2" Liquid Retina XDR</td>
+      </tr>
+      <tr>
+        <td>Оперативная память</td>
+        <td>8 / 16 ГБ</td>
+        <td>16 / 32 ГБ</td>
+        <td>32 / 64 ГБ</td>
+      </tr>
+      <tr>
+        <td>Хранилище</td>
+        <td>256 ГБ / 512 ГБ / 1 ТБ</td>
+        <td>512 ГБ / 1 ТБ / 2 ТБ / 4 ТБ / 8 ТБ</td>
+        <td>512 ГБ / 1 ТБ / 2 ТБ / 4 ТБ / 8 ТБ</td>
+      </tr>
+      <tr>
+        <td>Вес</td>
+        <td>1.24 кг</td>
+        <td>1.6 кг</td>
+        <td>2.1 кг</td>
+      </tr>
+      <tr>
+        <td>Аккумулятор</td>
+        <td>До 18 ч</td>
+        <td>До 17 ч</td>
+        <td>До 21 ч</td>
+      </tr>
+      <tr>
+        <td>Камера</td>
+        <td>HD 1080p</td>
+        <td>HD 1080p</td>
+        <td>HD 1080p</td>
+      </tr>
+      <tr>
+        <td>Порты</td>
+        <td>2x Thunderbolt / USB 4</td>
+        <td>3x Thunderbolt / USB 4, HDMI, SD</td>
+        <td>3x Thunderbolt / USB 4, HDMI, SD</td>
+      </tr>
+      <tr>
+        <td>Цвета</td>
+        <td>Серебристый, Небесно Голубой, Сияющая Звезда, Полуночный Чёрный, Черный Космос</td>
+        <td>Серебристый, Черный Космос</td>
+        <td>Серебристый, Черный Космос</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  © 2025 Apple Inc. Все права защищены.
+</footer>
+
+<script>
+const macColors = {
+  silver: "Серебристый",
+  blue: "Небесно Голубой",
+  gold: "Сияющая Звезда",
+  blueDark: "Полуночный Чёрный",
+};
+
+const macImages = {
+  macAir: {
+    silver: "macbookair-silver.jpg",
+    blue: "macbookair-blue.jpg",
+    gold: "macbookair-gold.jpg",
+    blueDark: "macbookair-blueDark.jpg",
+    black: "macbookair-black.jpg"
+  },
+  mac14: {
+    silver: "macbookpro14-silver.jpg",
+    black: "macbookpro14-black.jpg"
+  },
+  mac16: {
+    silver: "macbookpro16-silver.jpg",
+    black: "macbookpro16-black.jpg"
+  }
+};
+
+function changeMacColor(model, color, el){
+  const img = document.getElementById(model + "Image");
+  const name = document.getElementById(model + "ColorName");
+
+  img.src = macImages[model][color];
+  name.textContent = macColors[color];
+
+  const dots = el.parentElement.querySelectorAll('.color-dot');
+  dots.forEach(dot => dot.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>

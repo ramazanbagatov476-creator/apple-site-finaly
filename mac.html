@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacBook | Apple</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Верхняя навигация -->
+<nav class="top-nav">
+  <ul>
+    <li><a href="index.html">iPhone</a></li>
+    <li><a href="mac.html" class="active">Mac</a></li>
+    <li><a href="airpods.html">AirPods</a></li>
+    <li><a href="watch.html">Apple Watch</a></li>
+    <li><a href="jobs.html">Стив Джобс</a></li>
+    <li><a href="cook.html">Тим Кук</a></li>
+  </ul>
+</nav>
+
+<section id="mac">
+  <h1>MacBook</h1>
+  <p class="subtitle">Элегантный дизайн. Огромная мощность. Mac создаёт будущее прямо на вашем столе</p>
+
+  <div class="compare-section">
+    <!-- MacBook Air -->
+    <div class="device-card">
+      <a href="mac-compare.html">
+        <img id="macAirImage" src="macbookair-silver.jpg" class="device-img" alt="MacBook Air">
+      </a>
+      <h2>MacBook Air</h2>
+      <p class="price">от 999 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeMacColor('macAir','silver',this)"></div>
+        <div class="color-dot" style="background:#51aecd;" onclick="changeMacColor('macAir','blue',this)"></div>
+        <div class="color-dot" style="background:#e4a505;" onclick="changeMacColor('macAir','gold',this)"></div>
+        <div class="color-dot" style="background:#01163c;" onclick="changeMacColor('macAir','blueDark',this)"></div>
+      </div>
+      <p id="macAirColorName" class="color-name">Серебристый</p>
+    </div>
+
+    <!-- MacBook Pro 14 -->
+    <div class="device-card">
+      <a href="mac-compare.html">
+        <img id="mac14Image" src="macbookpro14-silver.jpg" class="device-img" alt="MacBook Pro 14">
+      </a>
+      <h2>MacBook Pro 14</h2>
+      <p class="price">от 1999 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeMacColor('mac14','silver',this)"></div>
+        <div class="color-dot" style="background:#000000;" onclick="changeMacColor('mac14','black',this)"></div>
+      </div>
+      <p id="mac14ColorName" class="color-name">Серебристый</p>
+    </div>
+
+    <!-- MacBook Pro 16 -->
+    <div class="device-card">
+      <a href="mac-compare.html">
+        <img id="mac16Image" src="macbookpro16-silver.jpg" class="device-img" alt="MacBook Pro 16">
+      </a>
+      <h2>MacBook Pro 16</h2>
+      <p class="price">от 2499 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeMacColor('mac16','silver',this)"></div>
+        <div class="color-dot" style="background:#000000;" onclick="changeMacColor('mac16','black',this)"></div>
+      </div>
+      <p id="mac16ColorName" class="color-name">Серебристый</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Apple Inc. Все права защищены.
+</footer>
+
+<script>
+const macColors = {
+  silver: "Серебристый",
+  blue: "Небесно Голубой",
+  gold: "Сияющая Звезда",
+  blueDark: "Полуночный Чёрный",
+  black: "Черный Космос"
+};
+
+const macImages = {
+  macAir: {
+    silver: "macbookair-silver.jpg",
+    blue: "macbookair-blue.jpg",
+    gold: "macbookair-gold.jpg",
+    blueDark: "macbookair-blueDark.jpg"
+  },
+  mac14: {
+    silver: "macbookpro14-silver.jpg",
+    black: "macbookpro14-black.jpg"
+  },
+  mac16: {
+    silver: "macbookpro16-silver.jpg",
+    black: "macbookpro16-black.jpg"
+  }
+};
+
+function changeMacColor(model, color, el){
+  const img = document.getElementById(model + "Image");
+  const name = document.getElementById(model + "ColorName");
+
+  img.src = macImages[model][color];
+  name.textContent = macColors[color];
+
+  const dots = el.parentElement.querySelectorAll('.color-dot');
+  dots.forEach(dot => dot.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
